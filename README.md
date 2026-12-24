@@ -71,14 +71,26 @@ The SDK has no methods for file uploads. Call these endpoints with `fetch`:
 ```ts
 import { openAsBlob } from "node:fs";
 
-const form = new FormData();
-form.set("attachment_file", await openAsBlob("record.pdf"), "record.pdf");
-form.set("attachment_type", "MEDICAL_RECORD_ATTACHMENT");
+export const uploadAttachment = async (
+  apiKey: string,
+  encounterId: string,
+  path: string
+) => {
+  const form = new FormData();
+  form.set("attachment_file", await openAsBlob(path), "record.pdf");
+  form.set("attachment_type", "MEDICAL_RECORD_ATTACHMENT");
 
-const response = await fetch(
-  `https://api.taigabilling.com/api/encounter-attachments/v1/${encounterId}`,
-  { method: "PUT", headers: { Authorization: `Bearer ${apiKey}` }, body: form }
-);
+  const response = await fetch(
+    `https://api.taigabilling.com/api/encounter-attachments/v1/${encodeURIComponent(encounterId)}`,
+    { method: "PUT", headers: { Authorization: `Bearer ${apiKey}` }, body: form }
+  );
+
+  if (!response.ok) {
+    throw new Error(`Upload failed: ${response.status}`);
+  }
+
+  return response.json();
+};
 ```
 
 ## Release
