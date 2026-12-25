@@ -1,8 +1,0 @@
-overlay: 1.0.0
-info:
-  title: Taiga TypeScript SDK
-  version: 1.0.0
-actions:
-  - target: $.paths.*[?@['x-fern-availability'] == 'in-development' || @['x-fern-availability'] == 'pre-release']
-    update:
-      x-fern-availability: preview
