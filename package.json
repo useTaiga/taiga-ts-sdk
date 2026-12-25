@@ -22,7 +22,7 @@
     "CHANGELOG.md"
   ],
   "scripts": {
-    "generate": "rm -rf src && bash -o pipefail -c 'forge openapi overlay --fail-on-unmatched-action \"$1\" overlay.yaml | forge normalize --from fern - | forge generate --input - --target ts --out src' generate",
+    "generate": "rm -rf src && forge generate --target ts --out src --input",
     "build": "rm -rf dist && tsc",
     "test": "node --test"
   },
